@@ -1,0 +1,36 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; image-rendering: pixelated; }
+#gui { pointer-events: none; }
+
+/* touch controls */
+#touch { position: fixed; inset: 0; z-index: 2; touch-action: none; }
+#touch[hidden] { display: none; }
+#touch.ai-runner .t-look, #touch.ai-runner .t-dpad, #touch.ai-runner .t-craft, #touch.ai-runner .t-inv, #touch.ai-runner .t-attack, #touch.ai-runner .t-sneak, #touch.ai-runner .t-use, #touch.ai-runner .t-jump { display: none; }
+.t-look { position: absolute; inset: 0; }
+.t-btn, .t-dpad { position: absolute; box-sizing: border-box; background: rgba(90, 90, 90, 0.35); border: 2px solid rgba(0, 0, 0, 0.55); box-shadow: inset 2px 2px rgba(255,255,255,0.25), inset -2px -2px rgba(0,0,0,0.3);
+  color: #fff; font: 15px/1 monospace; text-shadow: 2px 2px #3f3f3f; display: flex; align-items: center; justify-content: center; padding: 0; touch-action: none; }
+.t-btn.on, .t-dpad span.on { background: rgba(200, 200, 230, 0.35); }
+.t-back { left: calc(10px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); width: 40px; height: 36px; }
+.t-inv { right: calc(10px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); width: 46px; height: 46px; }
+.t-chat { left: calc(58px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); width: 48px; height: 36px; font-size: 12px; }
+.t-craft { right: calc(62px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); width: 56px; height: 46px; font-size: 12px; }
+.t-chat-input { position: fixed; z-index: 4; left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); box-sizing: border-box; height: 38px; padding: 4px 8px; border: 2px solid #888; border-radius: 0; outline: none; background: rgba(0,0,0,0.9); color: #fff; font: 16px monospace; touch-action: auto; }
+.t-dpad { left: calc(14px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); width: 150px; height: 150px; display: block; }
+.t-dpad span { position: absolute; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.t-dpad .up { left: 50px; top: 0; } .t-dpad .down { left: 50px; bottom: 0; } .t-dpad .left { left: 0; top: 50px; } .t-dpad .right { right: 0; top: 50px; }
+.t-jump { right: calc(24px + env(safe-area-inset-right)); bottom: calc(60px + env(safe-area-inset-bottom)); width: 64px; height: 56px; }
+.t-attack { right: calc(28px + env(safe-area-inset-right)); bottom: calc(126px + env(safe-area-inset-bottom)); width: 58px; height: 50px; }
+.t-sneak { right: calc(96px + env(safe-area-inset-right)); bottom: calc(126px + env(safe-area-inset-bottom)); width: 58px; height: 50px; font-size: 11px; }
+.t-use { right: calc(96px + env(safe-area-inset-right)); bottom: calc(60px + env(safe-area-inset-bottom)); width: 58px; height: 50px; }
+
+/* Game boot screen */
+#splash { position: fixed; inset: 0; z-index: 10; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(34px, 8vh, 72px); background: #263b2e url("textures/title-panorama.jpg") center 46% / cover no-repeat; image-rendering: pixelated; transition: opacity 0.5s; }
+#splash::before { content: ""; position: absolute; inset: -3%; background: inherit; filter: blur(2px) saturate(.78); transform: scale(1.03); }
+#splash .splash-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,20,18,.18), rgba(12,20,18,.22) 42%, rgba(5,9,8,.76)); }
+#splash .splash-logo { position: relative; width: min(78vw, 640px); max-height: 32vh; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 5px 0 rgba(0,0,0,.38)); }
+#splash .splash-status { position: relative; width: min(64vw, 340px); display: grid; gap: 10px; }
+#splash .splash-label { color: rgba(255,255,255,.86); font: 700 10px/1 monospace; letter-spacing: .2em; text-align: center; text-shadow: 0 2px 3px #000; }
+#splash .bar { height: 10px; padding: 2px; border: 2px solid rgba(255,255,255,.78); background: rgba(0,0,0,.62); box-shadow: 0 3px 12px rgba(0,0,0,.32), inset 0 0 0 1px rgba(0,0,0,.45); }
+#splash .bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #6cae45, #9fd45e); box-shadow: inset 0 1px rgba(255,255,255,.36); transition: width 0.3s; }
+#splash.done { opacity: 0; pointer-events: none; }
+@media (max-height: 420px) { #splash { gap: 18px; } #splash .splash-logo { max-height: 28vh; } }

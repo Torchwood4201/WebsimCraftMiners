@@ -1,0 +1,12 @@
+{
+  "name": "minecraft-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
+    "build": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('index.html') || !fs.existsSync('js/main.js')) process.exit(1); console.log('Build check passed'); })\"",
+    "lint": "node -e \"import('node:fs').then(async fs => { const path = await import('node:path'); const cp = await import('node:child_process'); function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory() && e.name !== 'node_modules' && !e.name.startsWith('.')) walk(p); else if (e.name.endsWith('.js') || e.name.endsWith('.mjs')) cp.execFileSync(process.execPath, ['--check', p]); } } walk('.'); console.log('Syntax check passed'); })\""
+  }
+}
